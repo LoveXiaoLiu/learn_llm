@@ -1,0 +1,95 @@
+# ============================================================
+# Jupyter Book 配置文件
+# 《动手学大语言模型：基于 Apple Silicon 的全流程实战》
+# ============================================================
+
+# 书籍元信息
+title: "动手学大语言模型"
+author: ""
+copyright: "2024"
+logo: ""   # 如果有 logo 图片，填写路径，如 assets/images/logo.png
+
+# 强制重新构建所有页面（开发时建议开启）
+only_build_toc_files: true
+
+# ============================================================
+# 执行配置
+# ============================================================
+execute:
+  execute_notebooks: "off"       # 不自动执行 notebook（因为代码需要 GPU 环境）
+  # 可选值：
+  #   "auto"  - 仅执行没有输出的 notebook
+  #   "force" - 强制重新执行所有 notebook
+  #   "off"   - 不执行（推荐：保留原始输出 或 仅展示代码）
+
+# ============================================================
+# HTML 输出配置
+# ============================================================
+html:
+  favicon: ""
+  use_edit_page_button: false
+  use_repository_button: true
+  use_issues_button: true
+  use_multitoc_numbering: true    # 章节自动编号
+  extra_navbar: ""
+  extra_footer: |
+    <p>
+      《动手学大语言模型：基于 Apple Silicon 的全流程实战》
+    </p>
+  home_page_in_navbar: true
+  baseurl: ""
+  comments:
+    hypothesis: false
+    utterances: false
+  announcement: ""
+
+# ============================================================
+# GitHub 仓库信息（按需修改）
+# ============================================================
+repository:
+  url: ""                          # 填入你的 GitHub 仓库地址
+  path_to_book: ""
+  branch: main
+
+# ============================================================
+# 启动按钮（Binder / Colab / JupyterHub）
+# ============================================================
+launch_buttons:
+  notebook_interface: "classic"    # "classic" 或 "jupyterlab"
+  # binderhub_url: ""
+  # colab_url: "https://colab.research.google.com"
+  # jupyterhub_url: ""
+  thebe: false                     # 是否启用页面内代码执行
+
+# ============================================================
+# LaTeX / 数学公式配置
+# ============================================================
+parse:
+  myst_enable_extensions:
+    - amsmath               # AMS 数学环境
+    - colon_fence           # ::: 语法围栏
+    - deflist               # 定义列表
+    - dollarmath            # $ 和 $$ 数学公式
+    - html_admonition       # HTML 风格提示框
+    - html_image            # HTML 风格图片
+    - linkify               # 自动链接
+    - replacements          # 文本替换
+    - smartquotes           # 智能引号
+    - substitution          # 替换变量
+    - tasklist              # 任务列表 - [ ] / - [x]
+  myst_url_schemes: [mailto, http, https]
+
+# ============================================================
+# Sphinx 扩展配置
+# ============================================================
+sphinx:
+  extra_extensions:
+    - sphinx_copybutton     # 代码块复制按钮
+  config:
+    language: zh            # 中文界面
+    html_show_copyright: true
+    copybutton_prompt_text: "$ "  # 复制时去掉命令行提示符
+    # 代码高亮主题
+    pygments_style: default
+    # 数学公式渲染
+    mathjax_path: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

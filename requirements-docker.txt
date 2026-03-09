@@ -1,0 +1,15 @@
+# Docker 生产环境依赖（精简版）
+torch>=2.1.0
+transformers>=4.36.0
+accelerate>=0.25.0
+tokenizers>=0.15.0
+sentencepiece>=0.1.99
+
+# API 服务
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+
+# 工具
+tqdm>=4.66.0
+numpy>=1.24.0

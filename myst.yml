@@ -1,0 +1,103 @@
+# ============================================================
+# MyST 配置文件（Jupyter Book 2.x）
+# 《动手学大语言模型：基于 Apple Silicon 的全流程实战》
+# ============================================================
+
+version: 1
+
+project:
+  title: "动手学大语言模型"
+  subtitle: "基于 Apple Silicon 的全流程实战"
+  author: ""
+  copyright: "2024"
+
+  # 目录结构
+  toc:
+    - file: intro.md
+    # ----------------------------------------------------------
+    # 第一部分：基础篇
+    # ----------------------------------------------------------
+    - title: "第一部分 · 基础篇 — 理解大模型的底层逻辑"
+      children:
+        - file: ch01_overview/README.md
+          title: "第1章 大语言模型全景图"
+        - file: ch02_environment/README.md
+          title: "第2章 环境搭建：让你的 Mac 成为 AI 工作站"
+        - file: ch03_math/README.md
+          title: "第3章 数学基础速览"
+
+    # ----------------------------------------------------------
+    # 第二部分：核心篇
+    # ----------------------------------------------------------
+    - title: "第二部分 · 核心篇 — 从零手写 Transformer"
+      children:
+        - file: ch04_tokenizer/README.md
+          title: "第4章 词嵌入与 Tokenizer"
+        - file: ch05_attention/README.md
+          title: "第5章 注意力机制：Transformer 的灵魂"
+        - file: ch06_transformer/README.md
+          title: "第6章 构建完整的 Transformer 解码器"
+
+    # ----------------------------------------------------------
+    # 第三部分：预训练篇
+    # ----------------------------------------------------------
+    - title: '第三部分 · 预训练篇 — 让模型学会"说话"'
+      children:
+        - file: ch07_data_engineering/README.md
+          title: "第7章 预训练数据工程"
+        - file: ch08_pretrain/README.md
+          title: "第8章 预训练实战"
+        - file: ch09_distributed/README.md
+          title: "第9章 分布式训练原理（拓展阅读）"
+
+    # ----------------------------------------------------------
+    # 第四部分：微调篇
+    # ----------------------------------------------------------
+    - title: '第四部分 · 微调篇 — 让模型"听话"'
+      children:
+        - file: ch10_finetune_theory/README.md
+          title: "第10章 微调方法论"
+        - file: ch11_finetune_practice/README.md
+          title: "第11章 指令微调（SFT）实战"
+        - file: ch12_alignment/README.md
+          title: "第12章 人类对齐：RLHF 与 DPO"
+
+    # ----------------------------------------------------------
+    # 第五部分：推理篇
+    # ----------------------------------------------------------
+    - title: "第五部分 · 推理篇 — 让模型高效运行"
+      children:
+        - file: ch13_inference_theory/README.md
+          title: "第13章 推理优化原理"
+        - file: ch14_inference_practice/README.md
+          title: "第14章 推理部署实战"
+
+    # ----------------------------------------------------------
+    # 第六部分：应用篇
+    # ----------------------------------------------------------
+    - title: "第六部分 · 应用篇 — 构建 AI 应用"
+      children:
+        - file: ch15_rag/README.md
+          title: "第15章 RAG：检索增强生成"
+        - file: ch16_agent/README.md
+          title: "第16章 Agent：让大模型使用工具"
+        - file: ch17_evaluation/README.md
+          title: "第17章 模型评估与安全"
+
+    # ----------------------------------------------------------
+    # 附录
+    # ----------------------------------------------------------
+    - title: "附录"
+      children:
+        - file: appendix/README.md
+          title: "附录"
+
+site:
+  title: "动手学大语言模型"
+  options:
+    favicon: ""
+    logo: ""
+  nav: []
+  actions:
+    - title: "GitHub"
+      url: ""

@@ -1,0 +1,55 @@
+# ============================================================
+# Docker Compose - LLM 推理服务
+# 用法:
+#   CPU 模式:  docker compose up -d
+#   GPU 模式:  docker compose --profile gpu up -d
+# ============================================================
+
+services:
+  # ---- CPU 推理服务 ----
+  llm-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llm-server
+    ports:
+      - "8005:8000"
+    environment:
+      - MODEL_NAME=${MODEL_NAME:-Qwen/Qwen2.5-0.5B-Instruct}
+      - HF_ENDPOINT=${HF_ENDPOINT:-https://huggingface.co}
+    volumes:
+      - model-cache:/app/.cache/huggingface
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+
+  # ---- GPU 推理服务 (需要 nvidia-docker) ----
+  llm-server-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    container_name: llm-server-gpu
+    profiles:
+      - gpu
+    ports:
+      - "8005:8000"
+    environment:
+      - MODEL_NAME=${MODEL_NAME:-Qwen/Qwen2.5-7B-Instruct}
+      - HF_ENDPOINT=${HF_ENDPOINT:-https://huggingface.co}
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - model-cache:/app/.cache/huggingface
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  model-cache:
+    driver: local
